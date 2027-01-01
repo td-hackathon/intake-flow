@@ -111,7 +111,7 @@ export default function IntakeFlowHubPage() {
     setBookings(getBookings());
     setSavedReceipts(getReceipts());
 
-    fetch("/agent-manifest.json")
+    fetch("/.well-known/agent-manifest.json")
       .then((r) => r.json())
       .then((m: AgentManifest) => setHubManifest(m))
       .catch(() => setHubManifest(null));
@@ -562,7 +562,7 @@ export default function IntakeFlowHubPage() {
                     </div>
                     <div className="mt-1.5 text-sm font-bold text-white">IntakeFlow Hub</div>
                     <code className="mt-1 block truncate font-mono text-[10px] text-slate-400">
-                      /agent-manifest.json
+                      /.well-known/agent-manifest.json
                     </code>
                     <div className="mt-2 text-[10px] text-slate-300">
                       front_man: <span className="text-teal-300">intake_coordinator</span>

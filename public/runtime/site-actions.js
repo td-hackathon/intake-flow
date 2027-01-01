@@ -1,6 +1,6 @@
 /**
  * IntakeFlow Hub — Standard Site Actions Module (ES Module)
- * Exposes safe browser-native tools mapped in /agent-manifest.json.
+ * Exposes safe browser-native tools mapped in /.well-known/agent-manifest.json.
  */
 export const siteActions = {
   website_list_peers: {

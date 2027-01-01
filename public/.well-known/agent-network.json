@@ -1,0 +1,21 @@
+{
+  "network_name": "IntakeFlow Open Agentic Web",
+  "version": "1.0.0",
+  "peers": [
+    {
+      "id": "intakeflow-hub",
+      "name": "IntakeFlow Hub",
+      "manifest_url": "https://intake-flow-iota.vercel.app/.well-known/agent-manifest.json"
+    },
+    {
+      "id": "shieldcare-insurance",
+      "name": "ShieldCare Insurance Portal",
+      "manifest_url": "https://intake-flow-iota.vercel.app/sites/shieldcare/agent-manifest.json"
+    },
+    {
+      "id": "clearview-clinic",
+      "name": "ClearView Clinic Booking",
+      "manifest_url": "https://intake-flow-iota.vercel.app/sites/clearview/agent-manifest.json"
+    }
+  ]
+}

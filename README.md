@@ -53,7 +53,7 @@ IntakeFlow operates entirely inside the visitor's browser. When a patient enters
 flowchart LR
     User["Patient / Judge<br/>(Web Browser)"]
     BYOK["BYOK LLM Provider<br/>(Gemini / OpenAI / OpenRouter / Demo)"]
-    Hub["Site 1: IntakeFlow Hub<br/>/agent-manifest.json<br/>front_man: intake_coordinator"]
+    Hub["Site 1: IntakeFlow Hub<br/>/.well-known/agent-manifest.json<br/>front_man: intake_coordinator"]
     Consent["Allowlist & Human<br/>Consent Gate"]
     Shield["Site 2: ShieldCare Insurance<br/>/sites/shieldcare/agent-manifest.json<br/>effect: read"]
     Clinic["Site 3: ClearView Clinic<br/>/sites/clearview/agent-manifest.json<br/>effect: read + irreversible"]
@@ -77,11 +77,11 @@ Each site publishes its own `agent-manifest.json`, human-readable `.hocon` sourc
 
 | Site | UI Route | Manifest Endpoint | Front-Man Agent | Exposed Tools (`effect`) |
 | :--- | :--- | :--- | :--- | :--- |
-| **IntakeFlow Hub** *(Orchestrator)* | `/` | `/agent-manifest.json` | `intake_coordinator` | `website_list_peers` (`read`)<br/>`website_fetch_peer_manifest` (`read`)<br/>`website_get_receipts` (`read`) |
+| **IntakeFlow Hub** *(Orchestrator)* | `/` | `/.well-known/agent-manifest.json` | `intake_coordinator` | `website_list_peers` (`read`)<br/>`website_fetch_peer_manifest` (`read`)<br/>`website_get_receipts` (`read`) |
 | **ShieldCare Insurance** *(Peer)* | `/shieldcare` | `/sites/shieldcare/agent-manifest.json` | `eligibility_verifier` | `website_verify_coverage` (`read`)<br/>`website_list_demo_policies` (`read`) |
 | **ClearView Clinic** *(Peer)* | `/clearview` | `/sites/clearview/agent-manifest.json` | `scheduling_agent` | `website_list_slots` (`read`)<br/>`website_list_bookings` (`read`)<br/>`website_book_appointment` (`irreversible`) |
 
-> All `agent-manifest.json`, `.network.json`, and `site-actions.js` files are served with `Access-Control-Allow-Origin: *` via [vercel.json](vercel.json) and [public/_headers](public/_headers).
+> All `agent-manifest.json`, `agent-network.json`, `.network.json`, and `site-actions.js` files are served with `Access-Control-Allow-Origin: *` via [vercel.json](vercel.json) and [public/_headers](public/_headers).
 
 ---
 
@@ -121,7 +121,8 @@ Open **`http://localhost:3000`** in your browser:
 - **IntakeFlow Hub:** `http://localhost:3000/`
 - **ShieldCare Insurance:** `http://localhost:3000/shieldcare`
 - **ClearView Clinic:** `http://localhost:3000/clearview`
-- **Hub Raw Manifest:** `http://localhost:3000/agent-manifest.json`
+- **Hub Raw Manifest:** `http://localhost:3000/.well-known/agent-manifest.json`
+- **Agent Network Directory:** `http://localhost:3000/.well-known/agent-network.json`
 
 ### Available Scripts
 
@@ -179,7 +180,8 @@ Click **Reset** in the top navigation bar at any time to restore all clinic slot
 Open these URLs in an incognito browser window after deploying:
 
 - `https://<your-domain>/`
-- `https://<your-domain>/agent-manifest.json`
+- `https://<your-domain>/.well-known/agent-manifest.json`
+- `https://<your-domain>/.well-known/agent-network.json`
 - `https://<your-domain>/sites/shieldcare/agent-manifest.json`
 - `https://<your-domain>/sites/clearview/agent-manifest.json`
 
@@ -196,7 +198,9 @@ IntakeFlow/
 │   └── DEMO_SCRIPT.md                   # Under-2-minute Devpost demo video script
 ├── public/
 │   ├── _headers                         # CORS headers for Cloudflare Pages / Netlify
-│   ├── agent-manifest.json              # Site 1 manifest (IntakeFlow Hub)
+│   ├── .well-known/
+│   │   ├── agent-manifest.json          # Site 1 manifest (IntakeFlow Hub)
+│   │   └── agent-network.json           # Federation peer directory
 │   ├── networks/
 │   │   ├── intakeflow_hub.hocon         # Human-readable network graph source
 │   │   └── intakeflow_hub.network.json  # Compiled data-only network JSON

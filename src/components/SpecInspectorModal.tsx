@@ -9,7 +9,8 @@ type Props = {
 };
 
 const FILES = [
-  { label: "Hub Manifest", url: "/agent-manifest.json" },
+  { label: "Hub Manifest", url: "/.well-known/agent-manifest.json" },
+  { label: "Agent Network Dir", url: "/.well-known/agent-network.json" },
   { label: "Hub Network JSON", url: "/networks/intakeflow_hub.network.json" },
   { label: "ShieldCare Manifest", url: "/sites/shieldcare/agent-manifest.json" },
   { label: "ShieldCare Network JSON", url: "/sites/shieldcare/shieldcare.network.json" },

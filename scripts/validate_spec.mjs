@@ -13,7 +13,7 @@ const PUBLIC_DIR = path.resolve(process.cwd(), "public");
 const VALID_EFFECTS = new Set(["read", "write", "irreversible"]);
 
 const SITES = [
-  { name: "IntakeFlow Hub", manifestRel: "agent-manifest.json" },
+  { name: "IntakeFlow Hub", manifestRel: ".well-known/agent-manifest.json" },
   { name: "ShieldCare Insurance", manifestRel: "sites/shieldcare/agent-manifest.json" },
   { name: "ClearView Clinic", manifestRel: "sites/clearview/agent-manifest.json" },
 ];
@@ -94,6 +94,32 @@ for (const site of SITES) {
     }
   }
   pass(`${tools.length} agentTools verified with valid effect classifications`);
+}
+
+// Check /.well-known/agent-network.json directory
+const networkDirRel = ".well-known/agent-network.json";
+console.log(`\nChecking federation directory (${networkDirRel})...`);
+const networkDirPath = path.join(PUBLIC_DIR, networkDirRel);
+if (!fs.existsSync(networkDirPath)) {
+  fail(`Missing federation directory: ${networkDirPath}`);
+} else {
+  try {
+    const dirJson = JSON.parse(fs.readFileSync(networkDirPath, "utf8"));
+    if (!dirJson.network_name) fail("agent-network.json missing 'network_name'");
+    if (!dirJson.version) fail("agent-network.json missing 'version'");
+    if (!Array.isArray(dirJson.peers) || dirJson.peers.length === 0) {
+      fail("agent-network.json 'peers' must be a non-empty array");
+    } else {
+      for (const peer of dirJson.peers) {
+        if (!peer.id || !peer.name || !peer.manifest_url) {
+          fail(`agent-network.json peer entry missing id/name/manifest_url: ${JSON.stringify(peer)}`);
+        }
+      }
+      pass(`Valid federation directory with ${dirJson.peers.length} peer(s)`);
+    }
+  } catch (err) {
+    fail(`Invalid JSON in ${networkDirRel}: ${err.message}`);
+  }
 }
 
 console.log(
