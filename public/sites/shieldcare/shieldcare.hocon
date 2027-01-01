@@ -1,0 +1,19 @@
+// ShieldCare Insurance — Portable Agent Network Definition (HOCON Source)
+{
+  "metadata": {
+    "network_id": "shieldcare_insurance",
+    "spec": "worldwide-agentic-web-mvp",
+    "version": "0.1.0",
+    "description": "Insurance eligibility verification network exposing read-only coverage checks."
+  },
+  "tools": [
+    {
+      "name": "eligibility_verifier",
+      "front_man": true,
+      "description": "Verifies member insurance policy status, coverage percentage, plan name, and expiration date.",
+      "instructions": "Accept a policy_id (and optional member_name), call website_verify_coverage, and return a clear structured summary indicating whether coverage is ACTIVE, EXPIRED, or NOT_FOUND.",
+      "max_steps": 3,
+      "tools": ["website_verify_coverage", "website_list_demo_policies"]
+    }
+  ]
+}

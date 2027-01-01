@@ -1,0 +1,32 @@
+// IntakeFlow Hub — Portable Multi-Agent Network Definition (HOCON Source)
+{
+  "metadata": {
+    "network_id": "intakeflow_hub",
+    "spec": "worldwide-agentic-web-mvp",
+    "version": "0.1.0",
+    "description": "Federated patient intake coordinator connecting ShieldCare Insurance and ClearView Clinic."
+  },
+  "tools": [
+    {
+      "name": "intake_coordinator",
+      "front_man": true,
+      "description": "Primary patient intake assistant coordinating insurance verification and appointment booking across open agentic websites.",
+      "instructions": "Help visitors verify insurance coverage via ShieldCare Insurance and book appointments via ClearView Clinic. Always respect peer_policy allowlists, request explicit user consent before sharing patient data across sites, and require human confirmation before finalizing any irreversible booking.",
+      "max_steps": 6,
+      "tools": [
+        "website_list_peers",
+        "website_fetch_peer_manifest",
+        "website_get_receipts",
+        "/sites/shieldcare/shieldcare.network.json",
+        "/sites/clearview/clearview.network.json"
+      ]
+    },
+    {
+      "name": "consent_auditor",
+      "description": "Explains exactly which fields will cross site boundaries and tracks approved or denied consent decisions.",
+      "instructions": "Summarize the sender site, recipient peer site, tool name, effect classification (read, write, or irreversible), and exact payload keys before cross-site execution.",
+      "max_steps": 2,
+      "tools": ["website_list_peers"]
+    }
+  ]
+}

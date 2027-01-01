@@ -1,0 +1,19 @@
+// ClearView Clinic — Portable Agent Network Definition (HOCON Source)
+{
+  "metadata": {
+    "network_id": "clearview_clinic",
+    "spec": "worldwide-agentic-web-mvp",
+    "version": "0.1.0",
+    "description": "Clinic appointment scheduling network exposing read slot queries and human-confirmed bookings."
+  },
+  "tools": [
+    {
+      "name": "scheduling_agent",
+      "front_man": true,
+      "description": "Finds open doctor appointments by specialty/day/period and reserves confirmed slots.",
+      "instructions": "Always call website_list_slots first to find real open slots. Never call website_book_appointment without explicit human confirmation because it is classified as an irreversible action.",
+      "max_steps": 4,
+      "tools": ["website_list_slots", "website_book_appointment", "website_list_bookings"]
+    }
+  ]
+}

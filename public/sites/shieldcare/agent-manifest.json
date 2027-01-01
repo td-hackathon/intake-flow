@@ -1,0 +1,67 @@
+{
+  "manifest_version": "0.1.0",
+  "spec": "worldwide-agentic-web-mvp",
+  "site": {
+    "id": "shieldcare_insurance",
+    "name": "ShieldCare Insurance Portal",
+    "description": "Standalone agentified health insurance portal enabling humans and authorized peer AI agents to verify member eligibility, active status, coverage percentages, and expiration dates.",
+    "category": "insurance",
+    "tags": ["insurance", "eligibility", "healthcare", "open-agentic-web"],
+    "license": "MIT",
+    "homepage": "/shieldcare",
+    "cors_enabled": true
+  },
+  "peer_policy": {
+    "mode": "open",
+    "require_user_consent": true,
+    "allowed_peers": [
+      {
+        "id": "intakeflow_hub",
+        "name": "IntakeFlow Hub",
+        "manifest_url": "/agent-manifest.json",
+        "purpose": "Receive consent-approved coverage verification checks."
+      }
+    ]
+  },
+  "networks": {
+    "shieldcare_insurance": {
+      "title": "ShieldCare Eligibility Verification Network",
+      "front_man": "eligibility_verifier",
+      "hocon": "/sites/shieldcare/shieldcare.network.json",
+      "source_hocon": "/sites/shieldcare/shieldcare.hocon",
+      "sample_queries": [
+        "Verify policy INS-123 for Alex Nguyen.",
+        "Check whether INS-789 is still active.",
+        "List all demo insurance policies."
+      ]
+    }
+  },
+  "actions": {
+    "module": "/sites/shieldcare/site-actions.js",
+    "agentTools": [
+      {
+        "name": "website_verify_coverage",
+        "description": "Verify insurance policy eligibility, active status, coverage percentage, network facility, and expiration date.",
+        "effect": "read",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "policy_id": { "type": "string", "description": "Member policy ID, e.g. INS-123" },
+            "member_name": { "type": "string", "description": "Optional patient full name for verification" }
+          },
+          "required": ["policy_id"]
+        }
+      },
+      {
+        "name": "website_list_demo_policies",
+        "description": "List sample sandbox member policies available for verification demos.",
+        "effect": "read",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      }
+    ]
+  }
+}

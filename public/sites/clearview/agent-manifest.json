@@ -1,0 +1,83 @@
+{
+  "manifest_version": "0.1.0",
+  "spec": "worldwide-agentic-web-mvp",
+  "site": {
+    "id": "clearview_clinic",
+    "name": "ClearView Clinic Booking",
+    "description": "Standalone agentified outpatient clinic booking site allowing patients and trusted peer AI agents to browse open specialty time slots and confirm appointments with explicit human approval.",
+    "category": "clinic-booking",
+    "tags": ["appointments", "clinic", "healthcare", "scheduling", "open-agentic-web"],
+    "license": "MIT",
+    "homepage": "/clearview",
+    "cors_enabled": true
+  },
+  "peer_policy": {
+    "mode": "open",
+    "require_user_consent": true,
+    "allowed_peers": [
+      {
+        "id": "intakeflow_hub",
+        "name": "IntakeFlow Hub",
+        "manifest_url": "/agent-manifest.json",
+        "purpose": "Receive consent-approved appointment booking requests."
+      }
+    ]
+  },
+  "networks": {
+    "clearview_clinic": {
+      "title": "ClearView Clinic Scheduling Network",
+      "front_man": "scheduling_agent",
+      "hocon": "/sites/clearview/clearview.network.json",
+      "source_hocon": "/sites/clearview/clearview.hocon",
+      "sample_queries": [
+        "Show open Dermatology afternoon slots.",
+        "Book an Internal Medicine appointment tomorrow morning.",
+        "List my confirmed appointments."
+      ]
+    }
+  },
+  "actions": {
+    "module": "/sites/clearview/site-actions.js",
+    "agentTools": [
+      {
+        "name": "website_list_slots",
+        "description": "List available appointment slots filtered by specialty, day hint, and time period (Morning or Afternoon).",
+        "effect": "read",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "specialty": { "type": "string" },
+            "period": { "type": "string", "enum": ["Morning", "Afternoon"] },
+            "day_hint": { "type": "string" }
+          }
+        }
+      },
+      {
+        "name": "website_book_appointment",
+        "description": "Confirm and reserve an open clinic appointment slot. Classified as irreversible and requires explicit user confirmation.",
+        "effect": "irreversible",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "slot_id": { "type": "string" },
+            "patient_name": { "type": "string" },
+            "policy_id": { "type": "string" },
+            "coverage_note": { "type": "string" },
+            "phone": { "type": "string" }
+          },
+          "required": ["slot_id", "patient_name"]
+        }
+      },
+      {
+        "name": "website_list_bookings",
+        "description": "List confirmed bookings saved in the browser state.",
+        "effect": "read",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      }
+    ]
+  }
+}
