@@ -74,7 +74,7 @@ export const DEMO_POLICIES: InsurancePolicy[] = [
 export const DEFAULT_BYOK: ByokConfig = {
   provider: "demo",
   apiKey: "",
-  model: "gemini-2.5-flash",
+  model: "gemini-3.5-flash-lite",
 };
 
 export function generateSeedSlots(): ClinicSlot[] {
@@ -188,7 +188,12 @@ export function loadByokConfig(): ByokConfig {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.BYOK);
     if (!raw) return DEFAULT_BYOK;
-    return { ...DEFAULT_BYOK, ...JSON.parse(raw) };
+    const merged: ByokConfig = { ...DEFAULT_BYOK, ...JSON.parse(raw) };
+    // Auto-migrate deprecated model defaults
+    if (merged.model === "gemini-2.5-flash") merged.model = "gemini-3.5-flash-lite";
+    if (merged.model === "google/gemini-2.5-flash") merged.model = "google/gemini-3.5-flash-lite";
+    if (merged.model === "gpt-4o-mini") merged.model = "gpt-6-luna";
+    return merged;
   } catch {
     return DEFAULT_BYOK;
   }

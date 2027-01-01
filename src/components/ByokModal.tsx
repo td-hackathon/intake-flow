@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { KeyRound, Shield, X } from "lucide-react";
 import type { ByokConfig, ByokProvider } from "@/lib/types";
 
@@ -11,25 +11,44 @@ type Props = {
   onClose: () => void;
 };
 
-const PROVIDER_DEFAULTS: Record<ByokProvider, { label: string; model: string; hint: string }> = {
+type ProviderMeta = {
+  label: string;
+  model: string;
+  presets: Array<{ id: string; note: string }>;
+  hint: string;
+};
+
+const PROVIDER_DEFAULTS: Record<ByokProvider, ProviderMeta> = {
   demo: {
     label: "Guided Demo (No Key Required)",
     model: "local-deterministic",
+    presets: [],
     hint: "Instant zero-cost browser execution so judges can test the full federation immediately without pasting an API key.",
   },
   gemini: {
     label: "Google Gemini (BYOK)",
-    model: "gemini-2.5-flash",
-    hint: "Calls generativelanguage.googleapis.com directly from your browser using your own API key.",
+    model: "gemini-3.5-flash-lite",
+    presets: [
+      { id: "gemini-3.5-flash-lite", note: "Default · Fastest" },
+      { id: "gemini-helium", note: "General · Dec 2026" },
+      { id: "gemini-3.8-flash", note: "Workhorse" },
+    ],
+    hint: "Calls generativelanguage.googleapis.com directly from your browser using your own API key. Pick a preset or type any valid model ID.",
   },
   openai: {
     label: "OpenAI (BYOK)",
-    model: "gpt-4o-mini",
-    hint: "Calls api.openai.com directly from your browser using your own API key.",
+    model: "gpt-6-luna",
+    presets: [{ id: "gpt-6-luna", note: "Default · Replacement for gpt-4o-mini" }],
+    hint: "Calls api.openai.com directly from your browser using your own API key. Pick a preset or type any valid model ID.",
   },
   openrouter: {
     label: "OpenRouter (BYOK)",
-    model: "google/gemini-2.5-flash",
+    model: "google/gemini-3.5-flash-lite",
+    presets: [
+      { id: "google/gemini-3.5-flash-lite", note: "Fast & low cost" },
+      { id: "google/gemini-helium", note: "Balanced" },
+      { id: "google/gemini-3.8-flash", note: "Workhorse" },
+    ],
     hint: "Calls openrouter.ai directly from your browser with any model slug you choose.",
   },
 };
@@ -39,12 +58,22 @@ export default function ByokModal({ open, config, onSave, onClose }: Props) {
   const [apiKey, setApiKey] = useState(config.apiKey);
   const [model, setModel] = useState(config.model);
 
+  useEffect(() => {
+    if (open) {
+      setProvider(config.provider);
+      setApiKey(config.apiKey);
+      setModel(config.model || PROVIDER_DEFAULTS[config.provider].model);
+    }
+  }, [open, config]);
+
   if (!open) return null;
 
   const handleProviderChange = (next: ByokProvider) => {
     setProvider(next);
     setModel(PROVIDER_DEFAULTS[next].model);
   };
+
+  const presets = PROVIDER_DEFAULTS[provider].presets;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm">
@@ -92,12 +121,32 @@ export default function ByokModal({ open, config, onSave, onClose }: Props) {
             <>
               <div>
                 <label className="mb-1.5 block text-xs font-semibold text-slate-300">
-                  Model Identifier
+                  Model Identifier (select preset or type custom ID)
                 </label>
+                {presets.length > 0 && (
+                  <div className="mb-2 flex flex-wrap gap-1.5">
+                    {presets.map((p) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => setModel(p.id)}
+                        className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+                          model === p.id
+                            ? "border-violet-400 bg-violet-500/20 text-violet-200"
+                            : "border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-500"
+                        }`}
+                      >
+                        <span className="font-mono">{p.id}</span>
+                        <span className="ml-1.5 text-[10px] text-slate-400">· {p.note}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <input
                   type="text"
                   value={model}
                   onChange={(e) => setModel(e.target.value)}
+                  placeholder="Enter any model identifier..."
                   className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 font-mono text-sm text-white focus:border-teal-500 focus:outline-none"
                 />
               </div>
@@ -135,7 +184,7 @@ export default function ByokModal({ open, config, onSave, onClose }: Props) {
           </button>
           <button
             onClick={() => {
-              onSave({ provider, apiKey, model });
+              onSave({ provider, apiKey, model: model.trim() || PROVIDER_DEFAULTS[provider].model });
               onClose();
             }}
             className="rounded-xl bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-500"

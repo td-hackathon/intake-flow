@@ -152,7 +152,7 @@ User request: "${userText}"`;
     const modelLabel = `${byok.provider}:${byok.model || "default"}`;
 
     if (byok.provider === "gemini") {
-      const model = byok.model || "gemini-2.5-flash";
+      const model = byok.model || "gemini-3.5-flash-lite";
       const res = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
           model
@@ -175,7 +175,7 @@ User request: "${userText}"`;
           ? "https://api.openai.com/v1/chat/completions"
           : "https://openrouter.ai/api/v1/chat/completions";
       const model =
-        byok.model || (byok.provider === "openai" ? "gpt-4o-mini" : "google/gemini-2.5-flash");
+        byok.model || (byok.provider === "openai" ? "gpt-6-luna" : "google/gemini-3.5-flash-lite");
       const res = await fetch(endpoint, {
         method: "POST",
         headers: {

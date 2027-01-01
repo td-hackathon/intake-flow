@@ -16,9 +16,9 @@
     "supported_providers": ["gemini", "openai", "openrouter", "demo"],
     "default_provider": "demo",
     "default_models": {
-      "gemini": "gemini-2.5-flash",
-      "openai": "gpt-4o-mini",
-      "openrouter": "google/gemini-2.5-flash"
+      "gemini": "gemini-3.5-flash-lite",
+      "openai": "gpt-6-luna",
+      "openrouter": "google/gemini-3.5-flash-lite"
     },
     "key_storage": "browser_local_storage_only"
   },
