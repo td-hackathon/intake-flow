@@ -105,8 +105,8 @@ Each site publishes its own `agent-manifest.json`, human-readable `.hocon` sourc
 ### Installation
 
 ```bash
-git clone https://github.com/td-hackathon/IntakeFlow.git
-cd IntakeFlow
+git clone https://github.com/td-hackathon/intake-flow.git
+cd intake-flow
 npm install
 ```
 
