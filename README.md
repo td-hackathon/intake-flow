@@ -20,7 +20,7 @@ Built for the **[Cognizant Open Agentic Web Challenge](https://cognizant-agentic
 
 ## Why IntakeFlow?
 
-Coordinating a single patient visit typically forces people and staff to jump across disconnected insurance portals and clinic calendars. Traditional browser-automation agents try to solve this by guessing CSS selectors and scraping DOMs—which breaks whenever a page changes and centralizes sensitive credentials on a backend server.
+Coordinating a single patient visit typically forces people and staff to jump across disconnected insurance portals and clinic calendars. Traditional browser-automation agents try to solve this by guessing CSS selectors and scraping DOMs-which breaks whenever a page changes and centralizes sensitive credentials on a backend server.
 
 **IntakeFlow demonstrates the Open Agentic Web alternative:**
 
@@ -36,12 +36,12 @@ Coordinating a single patient visit typically forces people and staff to jump ac
 
 ## Key Features
 
-- **3-Site Cross-Domain Federation** — Separate, independently browsable healthcare websites (`IntakeFlow Hub`, `ShieldCare Insurance`, and `ClearView Clinic`) collaborate through machine-readable manifests and structured tool contracts.
-- **Zero Backend, $0 Hosting** — Exports cleanly to static HTML/CSS/JS/JSON via Next.js `output: "export"` with CORS headers preconfigured for `vercel.json` and `public/_headers`.
-- **Bring Your Own LLM Key (BYOK)** — Supports **Google Gemini**, **OpenAI**, and **OpenRouter** directly from the visitor's browser, plus a deterministic **Guided Demo Mode** so evaluators can test immediately with zero setup.
-- **Explicit Human-in-the-Loop Consent** — Every cross-site `read` call displays a **Cross-Site Data Consent** modal showing exact fields leaving the site; `irreversible` booking mutations require a mandatory confirmation gate.
-- **Live Protocol Trace & Spec Inspector** — Watch manifest discovery, allowlist checks, consent decisions, and tool payloads in real time, and inspect every live `agent-manifest.json` and `.network.json` directly inside the UI.
-- **Reusable Conformance Validator & CI** — Includes `scripts/validate_spec.mjs` and a GitHub Actions workflow (`.github/workflows/ci.yml`) that validates manifests, `front_man` references, `site-actions.js` modules, TypeScript types, and static builds on every push.
+- **3-Site Cross-Domain Federation** - Separate, independently browsable healthcare websites (`IntakeFlow Hub`, `ShieldCare Insurance`, and `ClearView Clinic`) collaborate through machine-readable manifests and structured tool contracts.
+- **Zero Backend, $0 Hosting** - Exports cleanly to static HTML/CSS/JS/JSON via Next.js `output: "export"` with CORS headers preconfigured for `vercel.json` and `public/_headers`.
+- **Bring Your Own LLM Key (BYOK)** - Supports **Google Gemini**, **OpenAI**, and **OpenRouter** directly from the visitor's browser, plus a deterministic **Guided Demo Mode** so evaluators can test immediately with zero setup.
+- **Explicit Human-in-the-Loop Consent** - Every cross-site `read` call displays a **Cross-Site Data Consent** modal showing exact fields leaving the site; `irreversible` booking mutations require a mandatory confirmation gate.
+- **Live Protocol Trace & Spec Inspector** - Watch manifest discovery, allowlist checks, consent decisions, and tool payloads in real time, and inspect every live `agent-manifest.json` and `.network.json` directly inside the UI.
+- **Reusable Conformance Validator & CI** - Includes `scripts/validate_spec.mjs` and a GitHub Actions workflow (`.github/workflows/ci.yml`) that validates manifests, `front_man` references, `site-actions.js` modules, TypeScript types, and static builds on every push.
 
 ---
 
@@ -87,11 +87,11 @@ Each site publishes its own `agent-manifest.json`, human-readable `.hocon` sourc
 
 ## Security, Trust & BYOK Model
 
-1. **Peer Allowlist Enforcement (`peer_policy.allowed_peers`)** — Before loading any external peer manifest, the runtime verifies the target peer ID against the Hub's allowlist. Unlisted peers are blocked and logged in the trace timeline.
-2. **Effect-Based Action Classification** — Every exposed tool declares one of `read`, `write`, or `irreversible` in both `agent-manifest.json` and `site-actions.js`.
-3. **Human-in-the-Loop Consent** — Cross-site data sharing displays the exact JSON payload, sender, recipient, tool name, and purpose before execution. Irreversible actions (`website_book_appointment`) require explicit user approval.
-4. **Client-Only Key Storage** — BYOK API keys are stored solely in browser `localStorage` and transmitted directly from the browser to the user-selected LLM endpoint. No backend server ever receives or logs keys.
-5. **Auditability** — Every approved or denied decision is preserved in the **Audit History** tab.
+1. **Peer Allowlist Enforcement (`peer_policy.allowed_peers`)** - Before loading any external peer manifest, the runtime verifies the target peer ID against the Hub's allowlist. Unlisted peers are blocked and logged in the trace timeline.
+2. **Effect-Based Action Classification** - Every exposed tool declares one of `read`, `write`, or `irreversible` in both `agent-manifest.json` and `site-actions.js`.
+3. **Human-in-the-Loop Consent** - Cross-site data sharing displays the exact JSON payload, sender, recipient, tool name, and purpose before execution. Irreversible actions (`website_book_appointment`) require explicit user approval.
+4. **Client-Only Key Storage** - BYOK API keys are stored solely in browser `localStorage` and transmitted directly from the browser to the user-selected LLM endpoint. No backend server ever receives or logs keys.
+5. **Auditability** - Every approved or denied decision is preserved in the **Audit History** tab.
 
 ---
 
@@ -166,7 +166,7 @@ Click **Reset** in the top navigation bar at any time to restore all clinic slot
 ### Vercel (Recommended)
 
 1. Push this repository to a **public GitHub repository**.
-2. Import the repository into [Vercel](https://vercel.com) (leave **Root Directory** blank—this is a root-level project).
+2. Import the repository into [Vercel](https://vercel.com) (leave **Root Directory** blank-this is a root-level project).
 3. Vercel runs `npm run build`, publishes the static output, and automatically applies [vercel.json](vercel.json) CORS headers.
 
 ### Cloudflare Pages / Netlify
@@ -276,5 +276,5 @@ This project is open source under the **[MIT License](LICENSE)**.
 
 ## Acknowledgments
 
-- [Cognizant AI Lab — Open Agentic Web](https://github.com/cognizant-ai-labs/agentic-web) for the Worldwide Agentic Web MVP specification and reference architecture.
+- [Cognizant AI Lab - Open Agentic Web](https://github.com/cognizant-ai-labs/agentic-web) for the Worldwide Agentic Web MVP specification and reference architecture.
 - The **Open Agentic Web Challenge** partners (Cognizant, MIT Media Lab NANDA, Mozilla Otari, and AWS).
